@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora Creative · Logo sheet v1</title>
+<style>
+  :root{--ink:#22232A;--ink-deep:#17181C;--sand:#D1C5B5;--sand-light:#ECE4D7;--coral:#C47B61;--forest:#758A83;--sage:#A6A18E}
+  *{box-sizing:border-box;margin:0}
+  body{font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:var(--ink-deep);color:var(--sand)}
+  header,section{padding:40px clamp(16px,5vw,64px)}
+  h1{font-size:28px;letter-spacing:-.01em;color:var(--sand-light)}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:18px;font-family:ui-monospace,Consolas,monospace}
+  p.note{color:var(--sage);max-width:70ch;margin-top:8px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .tile{border-radius:14px;padding:36px;display:grid;place-items:center;min-height:240px;position:relative}
+  .tile small{position:absolute;left:14px;bottom:10px;font:11px ui-monospace,Consolas,monospace;opacity:.7}
+  .dark{background:var(--ink);color:var(--sand)} .light{background:var(--sand-light);color:var(--ink)} .black{background:#000}
+  .tile img{max-width:100%;height:auto}
+  .sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+  .sizes figure{display:grid;gap:6px;justify-items:center;font:11px ui-monospace,Consolas,monospace;color:var(--sage)}
+  .px{image-rendering:pixelated}
+  /* clear space: dashed box = artwork + 2 × N-stem width on every side */
+  .clear{position:relative;outline:1px dashed var(--coral);outline-offset:var(--x)}
+  table{border-collapse:collapse;width:100%;max-width:900px;font-size:14px}
+  td,th{border-bottom:1px solid #33343c;padding:8px 10px;text-align:left}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #0004}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nexora Creative · Logo kit v1</h1>
+  <p class="note">Rebuilt from exact geometry by <code>brand/build-logo.mjs</code>: 45° diagonal, one-cubic swoosh, right-angled arrowhead, X from two equal strokes, a 6-blade aperture O. No texture in any logo file. Grain lives on the website, never over the logo.</p>
+</header>
+
+<section>
+  <h2>Primary · mark above wordmark</h2>
+  <div class="grid">
+    <div class="tile dark"><img src="export/nexora-primary.svg" width="360" alt="Nexora Creative primary logo, full colour"><small>nexora-primary.svg · on Ink</small></div>
+    <div class="tile light"><img src="export/nexora-primary-on-light.svg" width="360" alt="Nexora Creative primary logo for light backgrounds"><small>nexora-primary-on-light.svg</small></div>
+    <div class="tile dark"><img src="export/nexora-primary-mono-white.svg" width="360" alt="Primary logo, all white"><small>mono white</small></div>
+    <div class="tile light"><img src="export/nexora-primary-mono-ink.svg" width="360" alt="Primary logo, all Charcoal Ink"><small>mono ink</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Horizontal · mark beside wordmark</h2>
+  <div class="grid">
+    <div class="tile dark"><img src="export/nexora-horizontal.svg" width="440" alt="Horizontal logo, full colour"><small>nexora-horizontal.svg</small></div>
+    <div class="tile light"><img src="export/nexora-horizontal-on-light.svg" width="440" alt="Horizontal logo for light backgrounds"><small>-on-light</small></div>
+    <div class="tile dark"><img src="export/nexora-horizontal-mono-white.svg" width="440" alt="Horizontal logo, all white"><small>mono white</small></div>
+    <div class="tile light"><img src="export/nexora-horizontal-mono-ink.svg" width="440" alt="Horizontal logo, all ink"><small>mono ink</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Mark · wordmark · avatar</h2>
+  <div class="grid">
+    <div class="tile dark"><img src="export/nexora-mark.svg" width="200" alt="N monogram with arrow"><small>nexora-mark.svg</small></div>
+    <div class="tile light"><img src="export/nexora-mark-on-light.svg" width="200" alt="N monogram for light backgrounds"><small>nexora-mark-on-light.svg</small></div>
+    <div class="tile dark"><img src="export/nexora-wordmark.svg" width="380" alt="NEXORA wordmark"><small>nexora-wordmark.svg</small></div>
+    <div class="tile light"><img src="export/nexora-wordmark-on-light.svg" width="380" alt="NEXORA wordmark for light backgrounds"><small>-on-light</small></div>
+    <div class="tile light"><img src="export/nexora-avatar.svg" width="220" alt="Circular avatar: mark on a black circle"><small>nexora-avatar.svg / -1080.png · Instagram, YouTube</small></div>
+    <div class="tile light"><img src="export/og-default.png" width="420" alt="Default Open Graph image"><small>og-default.png · 1200×630</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Clear space &amp; minimum size</h2>
+  <p class="note">Clear space <b>x = 2 × the N's stem width</b> on every side, measured at the size used. The dashed line marks it.</p>
+  <div class="grid" style="margin-top:24px">
+    <div class="tile dark" style="padding:96px"><img class="clear" style="--x:49px" src="export/nexora-primary.svg" width="280" alt="Primary logo with clear-space guide"><small>primary · x ≈ 17.5% of logo width</small></div>
+    <div class="tile dark" style="padding:60px"><img class="clear" style="--x:28px" src="export/nexora-horizontal.svg" width="380" alt="Horizontal logo with clear-space guide"><small>horizontal · x ≈ 7.3% of logo width</small></div>
+    <div class="tile dark" style="padding:70px"><img class="clear" style="--x:40px" src="export/nexora-mark.svg" width="120" alt="Mark with clear-space guide"><small>mark · x ≈ 33% of mark width</small></div>
+  </div>
+  <table style="margin-top:24px">
+    <tr><th>Version</th><th>Minimum size</th><th>Below that</th></tr>
+    <tr><td>Primary</td><td>120 px / 30 mm wide</td><td>Use the mark</td></tr>
+    <tr><td>Horizontal</td><td>160 px / 40 mm wide</td><td>Use the mark</td></tr>
+    <tr><td>Wordmark</td><td>100 px / 25 mm wide</td><td>The aperture blades stop reading; use the mark</td></tr>
+    <tr><td>Mark, full (with swoosh)</td><td>32 px / 8 mm</td><td>Use the simplified icon (no swoosh)</td></tr>
+    <tr><td>Icon, simplified</td><td>16 px</td><td>—</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Small sizes · actual pixels, then 4× (pixelated)</h2>
+  <p class="note">At 16 px the swoosh turns into a smudge, so <code>favicon.ico</code>, <code>icon.svg</code>, <code>apple-touch-icon.png</code> and the 192/512 PWA icons use the <b>simplified</b> mark: the N + arrow, no swoosh. It still reads as an N with an arrow at 16 px.</p>
+  <div class="tile dark" style="justify-items:start;margin-top:16px">
+    <div class="sizes">
+      <figure><img src="export/check-full-16.png" width="16" alt=""><figcaption>full 16</figcaption></figure>
+      <figure><img src="export/check-full-32.png" width="32" alt=""><figcaption>full 32</figcaption></figure>
+      <figure><img src="export/check-full-64.png" width="64" alt=""><figcaption>full 64</figcaption></figure>
+      <figure><img src="export/check-simple-16.png" width="16" alt=""><figcaption>simple 16</figcaption></figure>
+      <figure><img src="export/check-simple-32.png" width="32" alt=""><figcaption>simple 32</figcaption></figure>
+      <figure><img src="export/check-simple-64.png" width="64" alt=""><figcaption>simple 64</figcaption></figure>
+      <figure><img class="px" src="export/check-full-16.png" width="64" alt=""><figcaption>full 16 @4×</figcaption></figure>
+      <figure><img class="px" src="export/check-simple-16.png" width="64" alt=""><figcaption>simple 16 @4×</figcaption></figure>
+      <figure><img src="export/icon-512.png" width="160" alt="App icon"><figcaption>icon-512</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Colour · picker sample → brand token</h2>
+  <table>
+    <tr><th>Element</th><th>Sampled from source</th><th>Snapped to</th></tr>
+    <tr><td>N + wordmark letters</td><td><span class="sw" style="background:#DFCEBE"></span><code>#DFCEBE / #D7C5B7</code></td><td><span class="sw" style="background:#D1C5B5"></span>Warm Sand <code>#D1C5B5</code> (Charcoal Ink on light backgrounds)</td></tr>
+    <tr><td>Arrow</td><td><span class="sw" style="background:#656B60"></span><code>#656B60</code></td><td><span class="sw" style="background:#758A83"></span>Muted Forest <code>#758A83</code></td></tr>
+    <tr><td>Swoosh, X, warm blades</td><td><span class="sw" style="background:#AC754C"></span><code>#AC754C – #B27550</code></td><td><span class="sw" style="background:#C47B61"></span>Burnt Coral <code>#C47B61</code></td></tr>
+    <tr><td>Light blades + ring</td><td><span class="sw" style="background:#C1B2A5"></span><code>#C1B2A5</code></td><td><span class="sw" style="background:#D1C5B5"></span>Warm Sand <code>#D1C5B5</code></td></tr>
+    <tr><td>Background</td><td><span class="sw" style="background:#010101"></span><code>#010101</code></td><td><span class="sw" style="background:#22232A"></span>Charcoal Ink <code>#22232A</code>; pure black only for the avatar</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Reference · source vs Adobe trace vs rebuild</h2>
+  <p class="note">The Adobe trace (<code>reference/traced.svg</code>, 174 KB) keeps the paper texture as blotchy paths, which is why the master was rebuilt as geometry. The trace is reference only.</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="tile black"><img src="source/nexora-logo-source.png" width="320" alt="Original AI-generated logo"><small>source PNG</small></div>
+    <div class="tile light"><img src="reference/traced-preview.png" width="320" alt="Adobe auto-trace"><small>Adobe image_vectorize</small></div>
+    <div class="tile dark"><img src="export/nexora-primary.svg" width="320" alt="Rebuilt master logo"><small>rebuild (master)</small></div>
+  </div>
+</section>
+</body>
+</html>

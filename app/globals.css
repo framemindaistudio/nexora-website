@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Nexora brand tokens ("Matte + Grain") ─────────────────────────
+   Core five: ink, sand, coral, forest, clay.  The rest are kept for later use. */
+@theme {
+  /* core */
+  --color-ink: #22232a;
+  --color-sand: #d1c5b5;
+  --color-coral: #c47b61;
+  --color-forest: #758a83;
+  --color-clay: #d4bfa7;
+  /* kept for later */
+  --color-ink-deep: #17181c;
+  --color-sand-light: #ece4d7;
+  --color-sage: #a6a18e;
+  --color-gold: #c69b52; /* rare highlight only */
+  --color-moss: #263d38; /* /startups accent only */
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 22.5rem; /* 360px: we design here first */
+}
+
+/* next/font exposes these variables on <html>; @theme inline makes utilities use them directly */
+@theme inline {
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-sand);
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+  body {
+    /* the body is an isolated grain surface, so it needs its own background for the blend */
+    background: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+  /* visible coral focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-ink);
+  }
+  /* inputs ≥16px so iOS never zooms */
+  input, select, textarea { font-size: max(16px, 1rem); }
+}
+
+/* ───────────────────────── Type roles ───────────────────────── */
+@utility t-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-sand-light);
+}
+/* one emotional phrase per section, never a paragraph */
+@utility t-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+@utility t-data {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* ───────────────────────── Grain ─────────────────────────
+   The grain is painted on each surface *behind its content* (z-index −1 inside an isolated
+   surface). So it can never sit over the logo, images, video or text, whatever their
+   stacking or transforms. The body carries it for the whole page; coloured sections that
+   paint their own background add .grain / .grain-light. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit; /* follow rounded cards */
+    pointer-events: none;
+    background-image: url("/grain.svg");
+    background-size: 240px 240px;
+    opacity: var(--grain-opacity, 0.15);
+    mix-blend-mode: soft-light; /* soft-light on dark surfaces */
+  }
+}
+@utility grain-light {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit; /* follow rounded cards */
+    pointer-events: none;
+    background-image: url("/grain.svg");
+    background-size: 240px 240px;
+    opacity: var(--grain-opacity, 0.14);
+    mix-blend-mode: multiply; /* multiply on light surfaces */
+  }
+}
+
+/* ───────────────────────── Aperture motif ─────────────────────────
+   --open: 0 (closed) → 1 (open). Blades slide outward and turn; transform only. */
+.aperture { --open: 0; }
+.aperture .ap-blades {
+  transform: rotate(calc(var(--open) * 32deg));
+  transform-origin: 0 0;
+  transition: transform 520ms var(--ease-brand);
+}
+.aperture .ap-blade {
+  transform: translate(calc(var(--open) * var(--dx) * 22px), calc(var(--open) * var(--dy) * 22px));
+  transition: transform 520ms var(--ease-brand);
+}
+.aperture[data-open="true"],
+.group:hover .aperture[data-hover],
+.group:focus-visible .aperture[data-hover],
+.group:focus-within .aperture[data-hover],
+.aperture[data-hover]:hover { --open: 1; }
+
+/* ───────────────────────── Arrow motif on CTAs ───────────────────────── */
+.arrow-nudge { transition: transform 260ms var(--ease-brand); }
+.group:hover .arrow-nudge,
+.group:focus-visible .arrow-nudge { transform: translate(3px, -3px); }
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Registered so --open can animate (404 page: the aperture closes). */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.aperture.closing { animation: ap-close 1.4s 0.4s var(--ease-brand) both; }
+.aperture.closing .ap-blades,
+.aperture.closing .ap-blade { transition: none; }
+@keyframes ap-close { from { --open: 1; } to { --open: 0; } }
+.aperture.opening { animation: ap-open 1s var(--ease-brand) both; }
+.aperture.opening .ap-blades,
+.aperture.opening .ap-blade { transition: none; }
+@keyframes ap-open { from { --open: 0; } to { --open: 1; } }
+
+/* Marquee: slow, pauses on hover, static with reduced motion. */
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee-track > span { padding-right: 0.5em; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .aperture.closing, .aperture.opening { animation: none !important; }
+  .aperture.opening { --open: 1; }
+}
+
+/* Above-the-fold headlines rise in with CSS only: visible from the first paint (good LCP),
+   no JavaScript needed, transform only. Reduced motion collapses it via the rule above. */
+.rise { animation: rise 0.8s var(--ease-brand) both; }
+@keyframes rise { from { transform: translateY(0.28em); } }
+
+/* ───────────────────────── Premium layer ─────────────────────────
+   Depth without new content: soft brand-colour light, layered card surfaces,
+   an outline type style and one slow ambient rotation. Paint is static; only
+   transform/opacity ever animate. */
+
+/* Ambient light behind heroes (static gradients: no animation cost). */
+.glow-hero {
+  background:
+    radial-gradient(60% 55% at 82% 38%, rgb(196 123 97 / 0.16), transparent 70%),
+    radial-gradient(45% 50% at 8% 92%, rgb(117 138 131 / 0.14), transparent 70%),
+    radial-gradient(80% 60% at 50% 0%, rgb(236 228 215 / 0.04), transparent 70%);
+}
+
+/* Layered card: faint top light, hairline border, inner highlight; a coral glow fades in on hover. */
+.card-premium {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgb(236 228 215 / 0.055), rgb(236 228 215 / 0.012) 42%, transparent),
+    var(--color-ink-deep);
+  border: 1px solid rgb(236 228 215 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 48px -28px rgb(0 0 0 / 0.6);
+  transition: transform 420ms var(--ease-brand);
+}
+.card-premium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(90% 60% at 50% 0%, rgb(196 123 97 / 0.16), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgb(196 123 97 / 0.35);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-brand);
+}
+.card-premium:hover, .card-premium:focus-visible { transform: translateY(-4px); }
+.card-premium:hover::after, .card-premium:focus-visible::after { opacity: 1; }
+@media (hover: none) { .card-premium:hover { transform: none; } }
+
+/* Hairline that fades out at both ends. */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(236 228 215 / 0.18), transparent);
+}
+
+/* Outline display type for the marquee's alternate words. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(209 197 181 / 0.55);
+}
+
+/* One slow ambient rotation (the aperture ring behind the hero mark). */
+.spin-slow { animation: spin 90s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin-slow { animation: none !important; } }
+
+/* Coral gradient text for a single emphasised word. */
+.text-coral-grad {
+  background: linear-gradient(100deg, #d99579, #c47b61 45%, #a8604a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
