@@ -1,7 +1,7 @@
 import { isPending, type Maybe } from "@/content/pending";
 import { SHOW_PENDING } from "@/lib/links";
 
-/** Visible marker for missing content (dev/preview only). Live builds render nothing. */
+/** Visible marker for missing content, only when NEXT_PUBLIC_SHOW_PENDING=1. Otherwise renders nothing. */
 export function PendingChip({ k, className = "" }: { k: string; className?: string }) {
   if (!SHOW_PENDING) return null;
   return (
@@ -14,8 +14,18 @@ export function PendingChip({ k, className = "" }: { k: string; className?: stri
   );
 }
 
-/** Renders `children(value)` when the value is real, a pending chip otherwise. */
-export function Known<T>({ value, children, chipClassName }: { value: Maybe<T>; children: (v: T) => React.ReactNode; chipClassName?: string }) {
-  if (isPending(value)) return <PendingChip k={value.pending} className={chipClassName} />;
+/** Renders `children(value)` when the value is real; otherwise the fallback (or a chip in review mode). */
+export function Known<T>({
+  value,
+  children,
+  fallback = null,
+  chipClassName,
+}: {
+  value: Maybe<T>;
+  children: (v: T) => React.ReactNode;
+  fallback?: React.ReactNode;
+  chipClassName?: string;
+}) {
+  if (isPending(value)) return SHOW_PENDING ? <PendingChip k={value.pending} className={chipClassName} /> : <>{fallback}</>;
   return <>{children(value)}</>;
 }

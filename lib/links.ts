@@ -16,6 +16,8 @@ export function whatsappHref(message: string = whatsappGreeting) {
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(message)}` : "/contact#whatsapp";
 }
 
-/** Shows pending chips in dev, or in preview builds with NEXT_PUBLIC_SHOW_PENDING=1. */
-export const SHOW_PENDING =
-  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PENDING === "1";
+/**
+ * Pending-content chips are OFF everywhere (dev included) unless NEXT_PUBLIC_SHOW_PENDING=1,
+ * e.g. on a content-review preview. Normally the page shows clean fallback copy instead.
+ */
+export const SHOW_PENDING = process.env.NEXT_PUBLIC_SHOW_PENDING === "1";

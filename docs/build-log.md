@@ -95,3 +95,5 @@ Lighthouse mobile (DevTools throttling) after the pass: Perf 95–96, A11y 100, 
 `npm audit` is clean, and the secret scan is clean. Turnstile, uptime monitoring, SPF/DKIM/DMARC, the domain and the Vercel Pro plan are listed as owner actions in `docs/production-readiness.md`. Added `README.md`, `.env.example`, `PRODUCTION_CHECKLIST.md`, `CLAUDE.md` and `docs/deploy-for-founder.md`.
 
 Screenshots: `docs/screens/stage4-*.webp`. Reports: `docs/lighthouse/stage4-dt-*.html`.
+
+**Fix (6 Dec):** the `{{KEY}}` placeholder chips were showing on the dev server and read as broken content. They're now off everywhere unless `NEXT_PUBLIC_SHOW_PENDING=1` is set for a content review. Pending spots show neutral copy instead: package cards read "Inclusions tailored to your goals…", and the contact page hides the email card until there's an email.

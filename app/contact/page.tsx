@@ -33,10 +33,12 @@ export default function ContactPage() {
               <p className="text-sand/80">Our WhatsApp number is being set up. Use the form for now. <PendingChip k="WHATSAPP_NUMBER" /></p>
             )}
           </div>
-          <div className="flex flex-col gap-2 rounded-3xl border border-sand/10 p-6">
-            <h2 className="t-data uppercase tracking-[0.14em] text-sage">Email</h2>
-            {email ? <p className="select-all text-lg text-sand-light">{email}</p> : <PendingChip k="NEXORA_EMAIL" />}
-          </div>
+          {email && (
+            <div className="flex flex-col gap-2 rounded-3xl border border-sand/10 p-6">
+              <h2 className="t-data uppercase tracking-[0.14em] text-sage">Email</h2>
+              <p className="select-all text-lg text-sand-light">{email}</p>
+            </div>
+          )}
           <div className="flex flex-col gap-2 rounded-3xl border border-sand/10 p-6">
             <h2 className="t-data uppercase tracking-[0.14em] text-sage">Where we work</h2>
             <p className="text-sand-light">{site.areas.join(" · ")}</p>

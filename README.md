@@ -29,7 +29,7 @@ npm run build
 | `RESEND_API_KEY` | Contact form email | From resend.com → API Keys. **Never commit it.** |
 | `CONTACT_TO_EMAIL` | Contact form email | Inbox that receives enquiries |
 | `CONTACT_FROM_EMAIL` | Contact form email | e.g. `Nexora Website <hello@yourdomain>`; the domain must be verified in Resend |
-| `NEXT_PUBLIC_SHOW_PENDING` | Preview builds only | `1` shows `{{PENDING}}` chips for missing content |
+| `NEXT_PUBLIC_SHOW_PENDING` | Content review only | `1` shows `{{PENDING}}` chips for missing content; leave unset everywhere else |
 
 Until `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are set, the form doesn't fail: it hands the message to WhatsApp instead.
 
@@ -48,7 +48,7 @@ Everything visitors read lives in `content/`:
 | `content/startups.ts` | Nexora Startups teaser |
 | `content/legal.ts` | Privacy and terms text |
 
-Anything not confirmed yet is written as `pending("KEY")`. It's hidden on the live site and listed in `docs/content-gaps.md`. To fill one in, replace `pending("WHATSAPP_NUMBER")` with the real value, e.g. `"919800000000"`.
+Anything not confirmed yet is written as `pending("KEY")`. It's hidden (or replaced by neutral text) and listed in `docs/content-gaps.md`. To fill one in, replace `pending("WHATSAPP_NUMBER")` with the real value, e.g. `"919800000000"`.
 
 ## The logo
 

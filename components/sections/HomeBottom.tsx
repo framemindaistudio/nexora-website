@@ -134,7 +134,7 @@ export function PackagesPreview() {
             <h3 className="t-display text-3xl">{p.name}</h3>
             <p className="t-data text-sage">{p.cadence}</p>
             <p className="text-xl font-semibold text-sand-light">{p.price ?? PRICE_ON_CALL}</p>
-            <Known value={p.inclusions}>
+            <Known value={p.inclusions} fallback={<p className="text-sand/75">Inclusions tailored to your goals and agreed in writing before we start.</p>}>
               {(inc) => (
                 <ul className="flex flex-col gap-2 text-sand/85">
                   {inc.slice(0, 3).map((x) => <li key={x} className="flex gap-2"><ArrowIcon className="mt-1.5 h-3.5 w-3.5 shrink-0 text-forest" />{x}</li>)}
