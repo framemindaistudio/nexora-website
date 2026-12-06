@@ -97,3 +97,5 @@ Lighthouse mobile (DevTools throttling) after the pass: Perf 95–96, A11y 100, 
 Screenshots: `docs/screens/stage4-*.webp`. Reports: `docs/lighthouse/stage4-dt-*.html`.
 
 **Fix (6 Dec):** the `{{KEY}}` placeholder chips were showing on the dev server and read as broken content. They're now off everywhere unless `NEXT_PUBLIC_SHOW_PENDING=1` is set for a content review. Pending spots show neutral copy instead: package cards read "Inclusions tailored to your goals…", and the contact page hides the email card until there's an email.
+
+**Decision (Chinmay, 6 Dec):** "Digital Experiences" (websites and landing pages) is removed from Nexora's offer, because it's FrameMind's core service. Nexora now lists four services: Brand Strategy & Identity, Digital Marketing, Creative Media Production, and AI & Creative Technology. The service card, the contact-form option, the "Website or landing page" pricing item, the services meta description and the JSON-LD `knowsAbout` entry are all gone. The home bento rebalances itself so an odd small card spans two columns.

@@ -21,7 +21,6 @@ export const packages: readonly {
 /** Individual projects, also quoted on a call. */
 export const projects = [
   "Brand strategy & identity",
-  "Website or landing page",
   "Video or photo shoot",
   "Campaign or launch",
   "AI & creative technology",

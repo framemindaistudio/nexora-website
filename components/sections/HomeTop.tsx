@@ -100,12 +100,15 @@ export function ServicesBento({ headingLevel = "h2" }: { headingLevel?: "h1" | "
   const reel = real(showreel.mp4), poster = real(showreel.poster);
   return (
     <section className={`${container} py-20 md:py-28`} aria-labelledby="services-title">
-      <SectionHead as={headingLevel} index="01" label="What we do" title={<span id="services-title">Five ways we grow a brand</span>} accent="One team, start to finish." />
+      <SectionHead as={headingLevel} index="01" label="What we do" title={<span id="services-title">Four ways we grow a brand</span>} accent="One team, start to finish." />
       <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4 [&>li]:min-w-0">
         {services.map((s, i) => {
           const big = s.featured;
+          // with an odd number of small cards, the last one spans two columns so the grid stays full
+          const smalls = services.filter((x) => !x.featured);
+          const wide = !big && smalls.length % 2 === 1 && s === smalls[smalls.length - 1];
           return (
-            <Reveal as="li" key={s.slug} delay={i * 0.05} className={big ? "md:col-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1" : ""}>
+            <Reveal as="li" key={s.slug} delay={i * 0.05} className={big ? "md:col-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1" : wide ? "md:col-span-2" : ""}>
               <a
                 href={`/services#${s.slug}`}
                 className={`card-premium group flex h-full flex-col gap-4 overflow-hidden rounded-3xl p-6 grain sm:p-8 ${big ? "min-h-[22rem] md:min-h-[30rem]" : "min-h-[15rem]"}`}

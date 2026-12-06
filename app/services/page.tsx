@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/sections/HomeBottom";
 
 export const metadata: Metadata = {
   title: "Branding, marketing & video services in Hubballi–Dharwad",
-  description: "Brand strategy and identity, digital marketing, video and photo production, websites and AI creative technology for businesses in Hubballi, Dharwad, Gadag and Bengaluru.",
+  description: "Brand strategy and identity, digital marketing, video and photo production and AI creative technology for businesses in Hubballi, Dharwad, Gadag and Bengaluru.",
   alternates: { canonical: "/services" },
 };
 

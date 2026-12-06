@@ -41,7 +41,7 @@ Everything visitors read lives in `content/`:
 |---|---|
 | `content/site.ts` | WhatsApp number, email, Instagram/YouTube links, service areas, navigation |
 | `content/home.ts` | Hero text, the live-series section (YouTube episode ID, reels) |
-| `content/services.ts` | The five services, industries, showreel video |
+| `content/services.ts` | The four services, industries, showreel video |
 | `content/process.ts` | The 6D Process, Brand Launch from Zero steps, comparison, promise |
 | `content/pricing.ts` | Packages, project list, pricing rules (prices are "Quote on a call" by default) |
 | `content/work.ts` | Case studies (real work only) |

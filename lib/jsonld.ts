@@ -25,7 +25,7 @@ export function siteJsonLd() {
     areaServed: site.areas.map((name) => ({ "@type": "City", name })),
     ...(email ? { email } : {}),
     ...(wa ? { telephone: `+${wa}` } : {}),
-    knowsAbout: ["Brand strategy", "Brand identity", "Digital marketing", "Video production", "Photography", "Web design"],
+    knowsAbout: ["Brand strategy", "Brand identity", "Digital marketing", "Video production", "Photography"],
   };
   return { "@context": "https://schema.org", "@graph": [org, business] };
 }

@@ -36,13 +36,6 @@ export const services: readonly Service[] = [
     featured: true,
   },
   {
-    slug: "digital-experiences",
-    title: "Digital Experiences",
-    summary: "Websites and landing pages built to load fast on a phone and turn visits into enquiries.",
-    outcome: pending("BLUEPRINT_SERVICE_OUTCOME_WEB"),
-    deliverables: pending("BLUEPRINT_SERVICE_DELIVERABLES_WEB"),
-  },
-  {
     slug: "ai-creative-technology",
     title: "AI & Creative Technology",
     summary: "Practical AI tools and workflows that make content faster to produce, without losing the craft.",
