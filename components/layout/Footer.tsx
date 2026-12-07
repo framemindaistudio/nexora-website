@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { site } from "@/content/site";
+import { hero } from "@/content/home";
 import { LogoHorizontal, Wordmark } from "@/components/brand/Logo";
 import { container } from "@/components/ui/Section";
 import { real, whatsappDisplay, whatsappHref, whatsappNumber } from "@/lib/links";
@@ -24,7 +25,7 @@ export async function Footer() {
       <div className={`${container} grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]`}>
         <div className="flex flex-col gap-5">
           <LogoHorizontal className="h-9 w-auto self-start" />
-          <p className="t-accent text-xl text-clay">{site.masterLine}</p>
+          <p className="t-accent text-xl text-clay">{hero.accent}</p>
           <p className="t-data uppercase tracking-[0.14em] text-sage">{site.motto.join(" · ")}</p>
           <p className="text-sm text-sand/80">Founded by {site.founder}</p>
         </div>

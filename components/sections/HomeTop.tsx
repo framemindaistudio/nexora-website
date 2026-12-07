@@ -57,7 +57,7 @@ export function Hero() {
       <div className={`${container} hidden md:block`}>
         <div className="rule-fade" />
         <div className="t-data flex h-14 items-center justify-between uppercase tracking-[0.16em] text-sage">
-          <span>{site.masterLine}</span>
+          <span>{hero.accent}</span>
           <span className="flex items-center gap-3">
             {site.motto.map((a, i) => (
               <span key={a} className="flex items-center gap-3">
