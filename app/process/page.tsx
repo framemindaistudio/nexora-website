@@ -7,7 +7,7 @@ import { Comparison, CtaBand } from "@/components/sections/HomeBottom";
 import { SHOW_PENDING } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "The 6D Process: how we build brands in Hubballi",
+  title: "The 6D Process: how we build brands",
   description: `Discover, Diagnose, Define, Design, Deploy, Develop: ${sixD.length} steps that start with research and end with continuous improvement.`,
   alternates: { canonical: "/process" },
 };
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="Our branding process, Hubballi" title="The 6D Process" accent="Research first. Always.">
+      <PageHero eyebrow="Our branding process" title="The 6D Process" accent="Research first. Always.">
         <p className="t-data text-sand/80">{sixD.map((s) => s.name).join(" → ")}</p>
       </PageHero>
       <section className={`${container} pb-20`}>

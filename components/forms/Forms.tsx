@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BUDGETS, CITIES, SERVICE_OPTIONS, contactSchema, fieldErrors, waitlistSchema, type ContactInput } from "@/lib/schema";
+import { BUDGETS, SERVICE_OPTIONS, contactSchema, fieldErrors, waitlistSchema, type ContactInput } from "@/lib/schema";
 import { Aperture, ArrowIcon } from "@/components/brand/Motifs";
 import { WhatsAppGlyph } from "@/components/ui/Cta";
 
@@ -123,10 +123,7 @@ export function ContactForm({ whatsapp, email }: { whatsapp: string | null; emai
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" required className={input} {...err("email")} />
         </Field>
         <Field id="city" label="City" error={errors.city}>
-          <select id="city" name="city" required defaultValue="" className={input} {...err("city")}>
-            <option value="" disabled>Choose a city</option>
-            {CITIES.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          <input id="city" name="city" type="text" autoComplete="address-level2" required maxLength={80} className={input} {...err("city")} />
         </Field>
         <Field id="budget" label="Budget range" error={errors.budget}>
           <select id="budget" name="budget" required defaultValue="" className={input} {...err("budget")}>

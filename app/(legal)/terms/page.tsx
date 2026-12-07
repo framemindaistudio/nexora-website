@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return <LegalDoc eyebrow="Nexora Creative · Hubballi" title="Terms" sections={terms} />;
+  return <LegalDoc eyebrow="Nexora Creative" title="Terms" sections={terms} />;
 }

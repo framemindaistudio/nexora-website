@@ -21,7 +21,7 @@ const mono = DM_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${site.name} · Branding & social media agency in Hubballi`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · Branding & social media agency`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },

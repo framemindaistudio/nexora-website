@@ -11,8 +11,7 @@ export const site = {
   masterLine: "Two minds. One studio of ideas.",
   motto: ["Noise", "Nerve", "New"],
   description:
-    "Brand, content and digital growth for businesses in Hubballi, Gadag, Dharwad and Bengaluru.",
-  areas: ["Hubballi", "Gadag", "Dharwad", "Bengaluru"],
+    "Brand, content and digital growth for ambitious businesses.",
 
   contact: {
     /** International format, digits only, e.g. "9198XXXXXXXX". */

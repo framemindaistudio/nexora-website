@@ -53,13 +53,13 @@ export function Hero() {
         </div>
       </div>
 
-      {/* meta strip: service areas (desktop; mobile keeps the first screen tight) */}
+      {/* meta strip: motto (desktop; mobile keeps the first screen tight) */}
       <div className={`${container} hidden md:block`}>
         <div className="rule-fade" />
         <div className="t-data flex h-14 items-center justify-between uppercase tracking-[0.16em] text-sage">
           <span>{site.masterLine}</span>
           <span className="flex items-center gap-3">
-            {site.areas.map((a, i) => (
+            {site.motto.map((a, i) => (
               <span key={a} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-coral" />}
                 {a}

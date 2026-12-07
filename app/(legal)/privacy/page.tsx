@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <LegalDoc eyebrow="Nexora Creative · Hubballi" title="Privacy" sections={privacy} />;
+  return <LegalDoc eyebrow="Nexora Creative" title="Privacy" sections={privacy} />;
 }

@@ -5,7 +5,7 @@ import { WaitlistForm } from "@/components/forms/Forms";
 import { ArrowIcon } from "@/components/brand/Motifs";
 
 export const metadata: Metadata = {
-  title: "Nexora Startups: waitlist for founders in Karnataka",
+  title: "Nexora Startups: waitlist for founders",
   description: "Nexora Startups is coming later. Join the waitlist to hear first.",
   alternates: { canonical: "/startups" },
 };

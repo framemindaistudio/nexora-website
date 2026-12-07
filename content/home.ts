@@ -1,10 +1,10 @@
 import { pending, type Maybe } from "./pending";
 
 export const hero = {
-  eyebrow: "Branding and social media agency in Hubballi",
+  eyebrow: "Branding and social media agency",
   headline: ["Strategy", "meets", "creativity."],
   accent: "Creativity drives growth.",
-  sub: "Brand, content and digital growth for businesses in Hubballi, Gadag, Dharwad and Bengaluru.",
+  sub: "Brand, content and digital growth for ambitious businesses.",
   primaryCta: { label: "Start your brand", href: "/contact" },
   whatsappCta: "WhatsApp us",
 };

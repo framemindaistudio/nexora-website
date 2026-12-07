@@ -30,11 +30,7 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="t-data uppercase tracking-[0.14em] text-sage">Where we work</h2>
-          <ul className="flex flex-col gap-1 text-sand">
-            {site.areas.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-          <h2 className="t-data mt-4 uppercase tracking-[0.14em] text-sage">Explore</h2>
+          <h2 className="t-data uppercase tracking-[0.14em] text-sage">Explore</h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {site.nav.map((n) => (
               <li key={n.href}><Link className="inline-flex min-h-11 items-center text-sand hover:text-coral" href={n.href}>{n.label}</Link></li>

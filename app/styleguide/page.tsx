@@ -127,7 +127,7 @@ export default function StyleguidePage() {
           <div className="max-w-[62ch]">
             <p className="t-data mb-3 text-sage">Body · Instrument Sans · 17px · 1.6</p>
             <p>
-              Brand, content and digital growth for businesses in Hubballi, Gadag, Dharwad and Bengaluru. We start with
+              Brand, content and digital growth for ambitious businesses. We start with
               research, not designs, and we measure business outcomes, not followers.
             </p>
           </div>

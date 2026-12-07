@@ -22,7 +22,6 @@ export function siteJsonLd() {
     image: `${SITE_URL}/icon-512.png`,
     description: site.description,
     parentOrganization: { "@id": `${SITE_URL}/#org` },
-    areaServed: site.areas.map((name) => ({ "@type": "City", name })),
     ...(email ? { email } : {}),
     ...(wa ? { telephone: `+${wa}` } : {}),
     knowsAbout: ["Brand strategy", "Brand identity", "Digital marketing", "Video production", "Photography"],

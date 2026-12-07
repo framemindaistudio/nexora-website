@@ -8,15 +8,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/HomeBottom";
 
 export const metadata: Metadata = {
-  title: "Branding, marketing & video services in Hubballi–Dharwad",
-  description: "Brand strategy and identity, digital marketing, video and photo production and AI creative technology for businesses in Hubballi, Dharwad, Gadag and Bengaluru.",
+  title: "Branding, marketing & video services",
+  description: "Brand strategy and identity, digital marketing, video and photo production and AI creative technology for growing businesses.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="Branding & marketing services in Hubballi–Dharwad" title="Services" accent="Strategy first, then everything else." />
+      <PageHero eyebrow="Branding & marketing services" title="Services" accent="Strategy first, then everything else." />
       <section className={`${container} pb-20`}>
         <ol className="flex flex-col gap-4">
           {services.map((s, i) => (

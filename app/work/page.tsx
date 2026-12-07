@@ -8,7 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/HomeBottom";
 
 export const metadata: Metadata = {
-  title: "Work: brand & website projects from Hubballi",
+  title: "Work: brand & website projects",
   description: "Case studies from Nexora Creative, starting with our own brand, built from zero in public.",
   alternates: { canonical: "/work" },
 };
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="Brand & website projects from Hubballi" title="Work" accent="Starting with our own." />
+      <PageHero eyebrow="Brand & website projects" title="Work" accent="Starting with our own." />
       <section className={`${container} pb-24`}>
         {caseStudies.map((c) => (
           <article key={c.slug} id={c.slug} className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">

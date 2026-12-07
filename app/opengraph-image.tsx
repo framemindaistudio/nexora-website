@@ -21,7 +21,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 30, letterSpacing: 6, color: "#A6A18E", textTransform: "uppercase" }}>{site.name}</div>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, color: "#ECE4D7", textTransform: "uppercase" }}>Strategy meets creativity.</div>
-          <div style={{ fontSize: 30, color: c.sand }}>{site.areas.join(" · ")}</div>
+          <div style={{ fontSize: 30, color: c.sand }}>{site.masterLine}</div>
         </div>
       </div>
     ),

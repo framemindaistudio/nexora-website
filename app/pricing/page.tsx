@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { whatsappHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Pricing for branding & social media in Hubballi",
+  title: "Pricing for branding & social media",
   description: "Monthly retainers and one-off projects, quoted on a short call after we understand your goals. Clear written scope, no surprises.",
   alternates: { canonical: "/pricing" },
 };
@@ -19,7 +19,7 @@ const quoteMsg = "Hi Nexora, I'd like a quote. Can we set up a call?";
 export default function PricingPage() {
   return (
     <main id="main" className="pb-24 md:pb-0">
-      <PageHero eyebrow="Branding & social media pricing in Hubballi" title="Pricing" accent="Priced to your scope, on a call.">
+      <PageHero eyebrow="Branding & social media pricing" title="Pricing" accent="Priced to your scope, on a call.">
         <p className="max-w-[56ch] text-lg text-sand/90">
           Every business needs something different, so we don&apos;t publish one-size prices. Tell us what you need and you&apos;ll get a written scope and quote after a short call.
         </p>
