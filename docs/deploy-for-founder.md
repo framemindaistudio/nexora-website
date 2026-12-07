@@ -4,7 +4,7 @@ You own everything: the GitHub repo, the Vercel project and the domain. FrameMin
 Screenshots of each step will be added after the first live walkthrough.
 
 ## 1. Take ownership of the GitHub repo
-FrameMind created the repo at `github.com/framemindaistudio/nexora-website` and will **transfer** it to your GitHub account (Settings → Danger Zone → Transfer). Accept the transfer email. Then add FrameMind as a collaborator: **Settings → Collaborators → Add people → `framemindaistudio`** (Write access), so we can keep making changes.
+✅ Done (7 Dec 2026): the repo is at `github.com/nexoracreativeagency/nexora-website`. Then add FrameMind as a collaborator: **Settings → Collaborators → Add people → `framemindaistudio`** (Write access), so we can keep making changes.
 
 ## 2. Import it into Vercel
 Sign in to vercel.com with your own email, then **Add New → Project → Import Git Repository** and pick `nexora-website`. Leave everything as detected:
@@ -19,7 +19,7 @@ In **Project → Settings → Environment Variables**, add these for Production 
 
 | Name | Value |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://<your domain>` (or the `*.vercel.app` URL until the domain is bought) |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.nexoracreative.space` (optional: the site falls back to Vercel's production domain) |
 | `RESEND_API_KEY` | from resend.com → API Keys |
 | `CONTACT_TO_EMAIL` | the inbox that should receive enquiries |
 | `CONTACT_FROM_EMAIL` | e.g. `Nexora Website <hello@yourdomain>`, after the domain is verified in Resend |

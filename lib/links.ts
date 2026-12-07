@@ -1,7 +1,15 @@
 import { site, whatsappGreeting } from "@/content/site";
 import { isPending, type Pending } from "@/content/pending";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3050").replace(/\/$/, "");
+/**
+ * Canonical origin for metadata, sitemap, robots and JSON-LD.
+ * NEXT_PUBLIC_SITE_URL wins; on Vercel we fall back to the project's production domain
+ * (a system env var), so a missing setting can never publish localhost URLs.
+ */
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelProd ? `https://${vercelProd}` : "http://localhost:3050")
+).replace(/\/$/, "");
 
 /** A content value if it's real, otherwise null. */
 export const real = <V,>(v: V): Exclude<V, Pending> | null =>

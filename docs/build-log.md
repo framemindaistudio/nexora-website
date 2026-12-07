@@ -99,3 +99,11 @@ Screenshots: `docs/screens/stage4-*.webp`. Reports: `docs/lighthouse/stage4-dt-*
 **Fix (6 Dec):** the `{{KEY}}` placeholder chips were showing on the dev server and read as broken content. They're now off everywhere unless `NEXT_PUBLIC_SHOW_PENDING=1` is set for a content review. Pending spots show neutral copy instead: package cards read "Inclusions tailored to your goals…", and the contact page hides the email card until there's an email.
 
 **Decision (Chinmay, 6 Dec):** "Digital Experiences" (websites and landing pages) is removed from Nexora's offer, because it's FrameMind's core service. Nexora now lists four services: Brand Strategy & Identity, Digital Marketing, Creative Media Production, and AI & Creative Technology. The service card, the contact-form option, the "Website or landing page" pricing item, the services meta description and the JSON-LD `knowsAbout` entry are all gone. The home bento rebalances itself so an odd small card spans two columns.
+
+## Stage 5: Deployment (7 Dec 2026)
+
+The founder now owns everything. The repo moved to `github.com/nexoracreativeagency/nexora-website` (FrameMind has Write access), the Vercel project lives on Nexora's own team, and the site is live at **https://www.nexoracreative.space** (the bare domain 308-redirects to `www`, HTTPS is on). No passwords changed hands.
+
+**Live check:** all nine pages return 200, the 404 page works, and every security header (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy) is served. Pages come from Vercel's cache.
+
+**Bug caught on launch day:** `NEXT_PUBLIC_SITE_URL` wasn't set in Vercel, so canonical tags, the sitemap, robots.txt, `og:url` and the share image all said `http://localhost:3050`. Google would have indexed nothing, and WhatsApp/Instagram link previews would have been blank. Fixed in code: the site now falls back to Vercel's own `VERCEL_PROJECT_PRODUCTION_URL`, so a missing setting can't publish localhost again. Lesson for the series: check the page source on the real domain, not just how it looks.
