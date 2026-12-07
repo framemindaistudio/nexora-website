@@ -1,15 +1,14 @@
 # Nexora Creative: website
 
-Brand, content and digital growth for businesses in Hubballi, Gadag, Dharwad and Bengaluru.
+Brand, content and digital growth for ambitious businesses. Founded by Siddharudha M B. Live at https://www.nexoracreative.space.
 Brand and website by [FrameMind AI Studio](https://framemindaistudio.com), built in public as **"Building Nexora from Zero"**.
 
-**Stack:** Next.js 16.5 (App Router, static pages) · TypeScript · Tailwind CSS 4 · Motion · Resend (contact form) · Vercel
+**Stack:** Next.js 16.5 (App Router, static pages) · TypeScript · Tailwind CSS 4 · Motion · Vercel. No backend: every enquiry goes to WhatsApp.
 
 ## Run it locally
 
 ```bash
 npm install
-cp .env.example .env.local   # optional: only needed to test real email sending
 npm run dev                   # http://localhost:3000
 ```
 
@@ -25,13 +24,10 @@ npm run build
 
 | Variable | Needed for | Notes |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, OG, JSON-LD | e.g. `https://nexoracreative.in` (no trailing slash) |
-| `RESEND_API_KEY` | Contact form email | From resend.com → API Keys. **Never commit it.** |
-| `CONTACT_TO_EMAIL` | Contact form email | Inbox that receives enquiries |
-| `CONTACT_FROM_EMAIL` | Contact form email | e.g. `Nexora Website <hello@yourdomain>`; the domain must be verified in Resend |
+| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, OG, JSON-LD | e.g. `https://www.nexoracreative.space` (no trailing slash). Optional on Vercel: falls back to the production domain |
 | `NEXT_PUBLIC_SHOW_PENDING` | Content review only | `1` shows `{{PENDING}}` chips for missing content; leave unset everywhere else |
 
-Until `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are set, the form doesn't fail: it hands the message to WhatsApp instead.
+The contact form and the Startups waitlist are WhatsApp-only: they open WhatsApp with the message pre-written. Nothing is sent to or stored on a server, so there are no API keys to manage.
 
 ## Editing content (no code needed)
 
@@ -39,7 +35,7 @@ Everything visitors read lives in `content/`:
 
 | File | What it holds |
 |---|---|
-| `content/site.ts` | WhatsApp number, email, Instagram/YouTube links, service areas, navigation |
+| `content/site.ts` | Founder name, WhatsApp number, Instagram/YouTube links, navigation |
 | `content/home.ts` | Hero text, the live-series section (YouTube episode ID, reels) |
 | `content/services.ts` | The four services, industries, showreel video |
 | `content/process.ts` | The 6D Process, Brand Launch from Zero steps, comparison, promise |

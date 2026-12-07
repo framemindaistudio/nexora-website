@@ -2,13 +2,13 @@
  * Plain-language starting drafts. Not legal advice: the founder should have them reviewed
  * before launch (tracked in docs/content-gaps.md).
  */
-export const lastUpdated = "5 December 2026";
+export const lastUpdated = "7 December 2026";
 
 export const privacy: { heading: string; body: string[] }[] = [
   {
     heading: "What we collect",
     body: [
-      "When you use our contact form we collect what you type: your name, business name, phone or WhatsApp number, email, city, the services you're interested in, a budget range and your message. The Startups waitlist collects only your email address.",
+      "Our contact form doesn't send anything to our server. It turns what you type (your name, business name, phone or WhatsApp number, city, the services you're interested in, a budget range and your message) into a WhatsApp message, and you choose whether to send it. The Startups waitlist works the same way.",
       "We use privacy-friendly analytics (Vercel Web Analytics and Speed Insights) to count visits and measure page speed. They don't use cookies to track you across other websites.",
     ],
   },
@@ -21,7 +21,7 @@ export const privacy: { heading: string; body: string[] }[] = [
   {
     heading: "Who processes it",
     body: [
-      "Form messages are delivered to our inbox by Resend, an email service. The site is hosted on Vercel. If you choose WhatsApp, your message is handled by WhatsApp under its own privacy policy.",
+      "Messages you send us reach us through WhatsApp and are handled by WhatsApp under its own privacy policy. The site is hosted on Vercel.",
     ],
   },
   {

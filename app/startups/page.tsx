@@ -3,6 +3,7 @@ import { startups } from "@/content/startups";
 import { container } from "@/components/ui/Section";
 import { WaitlistForm } from "@/components/forms/Forms";
 import { ArrowIcon } from "@/components/brand/Motifs";
+import { whatsappNumber } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Nexora Startups: waitlist for founders",
@@ -27,7 +28,7 @@ export default function StartupsPage() {
           </span>
         </h1>
         <p className="max-w-[52ch] text-lg text-sand-light">{startups.body}</p>
-        <WaitlistForm />
+        <WaitlistForm whatsapp={whatsappNumber()} />
         <p className="text-sm text-sand/80">{startups.formNote}</p>
       </section>
     </main>

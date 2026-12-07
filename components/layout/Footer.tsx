@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { site } from "@/content/site";
 import { LogoHorizontal, Wordmark } from "@/components/brand/Logo";
 import { container } from "@/components/ui/Section";
-import { contactEmail, real, whatsappHref, whatsappNumber } from "@/lib/links";
+import { real, whatsappDisplay, whatsappHref, whatsappNumber } from "@/lib/links";
 
 // The year is read inside a cache (Cache Components rule for Date). The "max" profile keeps
 // pages static instead of regenerating every 15 minutes (which costs server CPU on Vercel).
@@ -15,7 +15,6 @@ async function copyrightYear() {
 
 export async function Footer() {
   const year = await copyrightYear();
-  const email = contactEmail();
   const wa = whatsappNumber();
   const ig = real(site.social.instagram);
   const yt = real(site.social.youtube);
@@ -27,6 +26,7 @@ export async function Footer() {
           <LogoHorizontal className="h-9 w-auto self-start" />
           <p className="t-accent text-xl text-clay">{site.masterLine}</p>
           <p className="t-data uppercase tracking-[0.14em] text-sage">{site.motto.join(" · ")}</p>
+          <p className="text-sm text-sand/80">Founded by {site.founder}</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -43,10 +43,9 @@ export async function Footer() {
           <ul className="flex flex-col gap-1">
             <li>
               <a className="inline-flex min-h-11 items-center text-sand hover:text-coral" href={whatsappHref()}>
-                WhatsApp{wa ? `: +${wa}` : ""}
+                WhatsApp{wa ? `: ${whatsappDisplay()}` : ""}
               </a>
             </li>
-            {email && <li className="text-sand">Email: <span className="select-all">{email}</span></li>}
             {ig && <li><a className="inline-flex min-h-11 items-center text-sand hover:text-coral" href={ig} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
             {yt && <li><a className="inline-flex min-h-11 items-center text-sand hover:text-coral" href={yt} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
           </ul>

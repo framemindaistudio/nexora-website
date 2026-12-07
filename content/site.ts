@@ -8,6 +8,7 @@ import { pending, type Maybe } from "./pending";
 export const site = {
   name: "Nexora Creative",
   shortName: "Nexora",
+  founder: "Siddharudha M B",
   masterLine: "Two minds. One studio of ideas.",
   motto: ["Noise", "Nerve", "New"],
   description:
@@ -16,8 +17,6 @@ export const site = {
   contact: {
     /** International format, digits only, e.g. "9198XXXXXXXX". */
     whatsapp: "916364245694" as Maybe<string>,
-    /** Shown as plain text on the site. */
-    email: pending("NEXORA_EMAIL") as Maybe<string>,
   },
   social: {
     instagram: pending("INSTAGRAM_HANDLE") as Maybe<string>, // full URL

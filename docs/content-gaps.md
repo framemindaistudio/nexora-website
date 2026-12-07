@@ -4,10 +4,10 @@ Everything here renders as a visible `{{…_PENDING}}` placeholder on the site u
 
 | Gap | Placeholder | Where it shows | Who supplies |
 |---|---|---|---|
-| Founder name | `{{FOUNDER_NAME}}` | About lines, JSON-LD | Chinmay / founder |
+| Founder name | ✅ Siddharudha M B (7 Dec) | Footer, JSON-LD | Chinmay / founder |
 | WhatsApp number | ✅ +91 63642 45694 (7 Dec) | All WhatsApp CTAs, form fallback | Founder |
-| Nexora email | `{{NEXORA_EMAIL}}` | Footer, contact, `CONTACT_TO_EMAIL` | Founder |
-| Domain | `{{DOMAIN}}` | Canonicals, OG, Resend sender | Founder |
+| Nexora email | not used: WhatsApp only (Chinmay, 7 Dec) | n/a | n/a |
+| Domain | ✅ www.nexoracreative.space (7 Dec) | Canonicals, OG | Founder |
 | Instagram handle | `{{INSTAGRAM_HANDLE}}` | Footer, JSON-LD, reels | Founder |
 | YouTube channel + latest episode | `{{YOUTUBE_CHANNEL_URL}}`, `{{EPISODE_PENDING}}` | Footer, series section | Chinmay |
 | 3 Instagram reel links + thumbnails | `{{REEL_PENDING}}` | Series section | Founder |
@@ -23,6 +23,5 @@ Everything here renders as a visible `{{…_PENDING}}` placeholder on the site u
 | Privacy / terms legal review | drafts in `content/legal.ts` | /privacy, /terms | Founder (template only from us) |
 | Service one-line summaries | written by FrameMind in `content/services.ts` | Home bento, /services | Founder to confirm wording |
 | 6D one-line glosses | written by FrameMind in `content/process.ts` | Home, /process | Founder to confirm wording |
-| Resend API key + verified domain | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | /api/contact | Founder (Vercel env vars) |
 | Instagram reel links + thumbnails | `INSTAGRAM_REELS_3` | Home series section | Founder |
 | YouTube episode title | `YOUTUBE_LATEST_EPISODE_TITLE` | Home series section | Chinmay |

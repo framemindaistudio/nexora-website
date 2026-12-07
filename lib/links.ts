@@ -16,7 +16,14 @@ export const real = <V,>(v: V): Exclude<V, Pending> | null =>
   isPending(v) ? null : (v as Exclude<V, Pending>);
 
 export const whatsappNumber = () => real(site.contact.whatsapp)?.replace(/\D/g, "") || null;
-export const contactEmail = () => real(site.contact.email);
+
+/** "+91 63642 45694" for display (Indian 12-digit numbers), otherwise "+<digits>". */
+export function whatsappDisplay() {
+  const n = whatsappNumber();
+  if (!n) return null;
+  const m = n.match(/^(91)(\d{5})(\d{5})$/);
+  return m ? `+${m[1]} ${m[2]} ${m[3]}` : `+${n}`;
+}
 
 /** wa.me link with a prefilled message, or the contact page while the number is pending. */
 export function whatsappHref(message: string = whatsappGreeting) {

@@ -14,17 +14,8 @@ Sign in to vercel.com with your own email, then **Add New → Project → Import
 
 > Plan: Vercel's free **Hobby plan is for personal, non-commercial use only**. A business website needs **Pro** (about $20/month). Choose Pro before the site goes live.
 
-## 3. Add the environment variables
-In **Project → Settings → Environment Variables**, add these for Production and Preview:
-
-| Name | Value |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://www.nexoracreative.space` (optional: the site falls back to Vercel's production domain) |
-| `RESEND_API_KEY` | from resend.com → API Keys |
-| `CONTACT_TO_EMAIL` | the inbox that should receive enquiries |
-| `CONTACT_FROM_EMAIL` | e.g. `Nexora Website <hello@yourdomain>`, after the domain is verified in Resend |
-
-Then **Deployments → ⋯ → Redeploy** so the new values take effect.
+## 3. Environment variables
+None are required. The contact form and waitlist open WhatsApp directly, so there are no email keys to set. `NEXT_PUBLIC_SITE_URL` is optional (`https://www.nexoracreative.space`); without it the site uses Vercel's production domain.
 
 ## 4. Connect your domain
 **Project → Settings → Domains → Add**, then type your domain. Vercel shows the exact DNS records to add at your registrar, usually:
@@ -33,10 +24,8 @@ Then **Deployments → ⋯ → Redeploy** so the new values take effect.
 
 Copy the values Vercel shows you; they're specific to your project. HTTPS turns on automatically once DNS resolves. Turn on **auto-renew** at your registrar.
 
-## 5. Email that reaches your inbox
-In Resend, **Domains → Add Domain**, then add the DNS records it shows (SPF and DKIM), plus one DMARC record:
-`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:<your inbox>`.
-Until this is done, the contact form hands messages to WhatsApp instead of email.
+## 5. Enquiries
+Every enquiry arrives on WhatsApp at +91 63642 45694. Keep that number active on WhatsApp (ideally WhatsApp Business, with a greeting and away message).
 
 ## 6. How updates work from now on
 Every push to `main` deploys automatically. Every pull request gets its own preview link, which we'll share with you for review before merging. If anything ever looks wrong: **Deployments → pick the last good one → Promote to Production** (instant rollback).
