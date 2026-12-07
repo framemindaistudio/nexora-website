@@ -15,7 +15,7 @@ export const site = {
 
   contact: {
     /** International format, digits only, e.g. "9198XXXXXXXX". */
-    whatsapp: pending("WHATSAPP_NUMBER") as Maybe<string>,
+    whatsapp: "916364245694" as Maybe<string>,
     /** Shown as plain text on the site. */
     email: pending("NEXORA_EMAIL") as Maybe<string>,
   },

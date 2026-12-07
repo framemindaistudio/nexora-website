@@ -5,7 +5,7 @@ Everything here renders as a visible `{{…_PENDING}}` placeholder on the site u
 | Gap | Placeholder | Where it shows | Who supplies |
 |---|---|---|---|
 | Founder name | `{{FOUNDER_NAME}}` | About lines, JSON-LD | Chinmay / founder |
-| WhatsApp number | `{{WHATSAPP_NUMBER}}` | All WhatsApp CTAs, form fallback | Founder |
+| WhatsApp number | ✅ +91 63642 45694 (7 Dec) | All WhatsApp CTAs, form fallback | Founder |
 | Nexora email | `{{NEXORA_EMAIL}}` | Footer, contact, `CONTACT_TO_EMAIL` | Founder |
 | Domain | `{{DOMAIN}}` | Canonicals, OG, Resend sender | Founder |
 | Instagram handle | `{{INSTAGRAM_HANDLE}}` | Footer, JSON-LD, reels | Founder |
