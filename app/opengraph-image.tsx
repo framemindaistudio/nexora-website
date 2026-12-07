@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { GEO } from "@/components/brand/geometry";
 import { site } from "@/content/site";
+import { hero } from "@/content/home";
 
 // Dynamic default OG image built from the brand tokens and the logo geometry.
 export const alt = `${site.name}: strategy meets creativity`;
@@ -21,7 +22,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 30, letterSpacing: 6, color: "#A6A18E", textTransform: "uppercase" }}>{site.name}</div>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, color: "#ECE4D7", textTransform: "uppercase" }}>Strategy meets creativity.</div>
-          <div style={{ fontSize: 30, color: c.sand }}>{site.masterLine}</div>
+          <div style={{ fontSize: 30, color: c.sand }}>{hero.accent}</div>
         </div>
       </div>
     ),
