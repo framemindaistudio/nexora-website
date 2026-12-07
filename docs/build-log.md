@@ -107,3 +107,5 @@ The founder now owns everything. The repo moved to `github.com/nexoracreativeage
 **Live check:** all nine pages return 200, the 404 page works, and every security header (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy) is served. Pages come from Vercel's cache.
 
 **Bug caught on launch day:** `NEXT_PUBLIC_SITE_URL` wasn't set in Vercel, so canonical tags, the sitemap, robots.txt, `og:url` and the share image all said `http://localhost:3050`. Google would have indexed nothing, and WhatsApp/Instagram link previews would have been blank. Fixed in code: the site now falls back to Vercel's own `VERCEL_PROJECT_PRODUCTION_URL`, so a missing setting can't publish localhost again. Lesson for the series: check the page source on the real domain, not just how it looks.
+
+**Lighthouse on the live domain** (mobile, default simulated throttling): home Perf 94 / A11y 100 / Best Practices 100 / SEO 100, LCP 2.6 s, CLS 0; contact Perf 96 / 100 / 100 / 100, LCP 2.6 s, CLS 0. Best Practices reaches 100 now that Vercel serves the analytics scripts. Reports: `docs/lighthouse/stage5-live-*.html`.
